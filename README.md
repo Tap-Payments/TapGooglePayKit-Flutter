@@ -87,7 +87,7 @@ targetSdk 32
  * Configure SDK.
  */
  TapGooglePayKitFlutter.configureSDK(
-      secretKey: "sk_test_XXXXXXXXXXXXXXXXXXXXXXX",
+      publicKey: "pk_test_XXXXXXXXXXXXXXXXXXXXXXX",
       bundleId: "com.xxx.xxxxxxx",
       countryCode: "US",
       transactionCurrency: "USD",
