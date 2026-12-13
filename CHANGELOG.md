@@ -1,4 +1,4 @@
-## Unreleased
+## 1.0.10
 
 - Fix: `AllowedMethods.ALL` was sent to Google Pay as `PAN_ONLY`, and `AllowedMethods.CRYPTOGRAM` as `ALL`. Each value now reaches the native SDK as set
 - Fix: `firstSix` and `lastFour` were swapped in the `getTapToken` result

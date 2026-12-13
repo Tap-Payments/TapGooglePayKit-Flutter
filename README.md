@@ -46,7 +46,7 @@ To use the SDK the following requirements must be met:
 
 ```yaml
  dependencies:
-     tap_google_pay_kit_flutter: ^1.0.9
+     tap_google_pay_kit_flutter: ^1.0.10
 ```
 
 <a name="upgrading"></a>
