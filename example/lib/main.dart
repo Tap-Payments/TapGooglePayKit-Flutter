@@ -22,7 +22,7 @@ class _MyAppState extends State<MyApp> {
   // App configuration to use TapGooglePayKitFlutter
   Future<void> configureApp() async {
     TapGooglePayKitFlutter.configureSDK(
-      secretKey: "sk_test_XXXXXXXXXXXXXXXXXXXXXXX",
+      publicKey: "pk_test_XXXXXXXXXXXXXXXXXXXXXXX",
       bundleId: "com.xxx.xxxxxxx",
       countryCode: "US",
       transactionCurrency: "USD",
