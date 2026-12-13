@@ -61,8 +61,8 @@ public class TapGoogleSDKDelegate implements PluginRegistry.ActivityResultListen
             resultData.put("brand", token.getCard().getBrand());
             resultData.put("expirationMonth", token.getCard().getExpirationMonth());
             resultData.put("expirationYear", token.getCard().getExpirationYear());
-            resultData.put("lastFour", token.getCard().getFirstSix());
-            resultData.put("firstSix", token.getCard().getLastFour());
+            resultData.put("lastFour", token.getCard().getLastFour());
+            resultData.put("firstSix", token.getCard().getFirstSix());
         }
 
         if (token.getType() != null) {
@@ -128,7 +128,9 @@ public class TapGoogleSDKDelegate implements PluginRegistry.ActivityResultListen
 
 
         } catch (Exception e) {
-            pendingResult.error(String.valueOf(500), e.toString(), new Object());
+            // details must be null or a type StandardMessageCodec can encode: a plain
+            // Object makes the codec throw, and Dart gets "Unsupported value" instead of e.
+            pendingResult.error(String.valueOf(500), e.toString(), null);
             pendingResult = null;
         }
 
@@ -137,18 +139,18 @@ public class TapGoogleSDKDelegate implements PluginRegistry.ActivityResultListen
 
     @NonNull
     private AllowedMethods getAllowedMethods(String allowedCardAuthMethodsString) {
-        AllowedMethods allowedCardAuthMethods = AllowedMethods.ALL;
-
-
+        // Dart sends AllowedMethods.toString(), e.g. "AllowedMethods.ALL". The Dart enum
+        // calls the cryptogram option CRYPTOGRAM; the native enum calls it CRYPTOGRAM_3DS.
         switch (allowedCardAuthMethodsString) {
-            case "AllowedMethods.ALL":
-                allowedCardAuthMethods = AllowedMethods.ALL;
-            case "AllowedMethods.CRYPTOGRAM_3DS":
-                allowedCardAuthMethods = AllowedMethods.CRYPTOGRAM_3DS;
             case "AllowedMethods.PAN_ONLY":
-                allowedCardAuthMethods = AllowedMethods.PAN_ONLY;
+                return AllowedMethods.PAN_ONLY;
+            case "AllowedMethods.CRYPTOGRAM":
+            case "AllowedMethods.CRYPTOGRAM_3DS":
+                return AllowedMethods.CRYPTOGRAM_3DS;
+            case "AllowedMethods.ALL":
+            default:
+                return AllowedMethods.ALL;
         }
-        return allowedCardAuthMethods;
     }
 
     @NonNull
