@@ -1,6 +1,15 @@
+## Unreleased
+
+- Fix: `AllowedMethods.ALL` was sent to Google Pay as `PAN_ONLY`, and `AllowedMethods.CRYPTOGRAM` as `ALL`. Each value now reaches the native SDK as set
+- Fix: `firstSix` and `lastFour` were swapped in the `getTapToken` result
+- Fix: native errors reached Dart as `Unsupported value: java.lang.Object` instead of the real message
+- Fix: the Google Pay `<meta-data>` name in the plugin manifest (`gsm` → `gms`)
+- Fix: the example app used `secretKey`, which does not compile against 1.0.9
+- README: correct version, remove the `sdkCallbackMode` argument that `configureSDK` does not take, add an upgrade note and document the results
+
 ## 1.0.9
 
-- Update README to use `publicKey` (`pk_test_...`) instead of `secretKey` (`sk_test_...`) in `configureSDK` example to match the actual SDK signature
+- **Breaking:** `configureSDK` takes `publicKey` (`pk_test_...`) instead of `secretKey` (`sk_test_...`). Rename the argument when upgrading from 1.0.8 or older
 
 ## 1.0.8
 
